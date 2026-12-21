@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annonces</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+    }
+    .scroll-area {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+    .header-inner {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr minmax(180px, 420px) 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 680px) {
+      .header-inner {
+        grid-template-columns: 1fr auto;
+      }
+      .search-bar {
+        grid-column: 1 / -1;
+        max-width: none;
+      }
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      white-space: nowrap;
+      justify-self: start;
+    }
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      max-width: 420px;
+      justify-self: center;
+    }
+    input[type="search"] {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .count {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      text-align: right;
+      justify-self: end;
+    }
+    main {
+      max-width: 980px;
+      margin: 16px auto 48px;
+      padding: 0 14px;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .num {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      font-size: 0.92rem;
+      padding: 4px 11px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1.5px solid #64748b;
+      background: #fff;
+      color: var(--text);
+    }
+    .pill.price { font-weight: 700; }
+    .photos {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .photos img {
+      height: 86px;
+      width: auto;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      object-fit: cover;
+      background: #fff;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: #e9edf2;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover {
+      background: #dde3ea;
+      border-color: #94a3b8;
+    }
+    button.copied {
+      background: var(--success-soft);
+      border-color: #4ade80;
+      color: var(--success);
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .hashtags-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hashtags-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .hashtags-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .hashtag-item {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #475569;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .hashtags-empty {
+      font-size: 0.82rem;
+      color: #475569;
+      font-style: italic;
+    }
+    select {
+      flex-shrink: 0; appearance: none; -webkit-appearance: none;
+      border: 1px solid var(--border); border-radius: 10px; color: var(--text);
+      padding: 8px 38px 8px 12px; font-size: 0.95rem;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;
+    }
+    .reglages { text-align: center; margin-bottom: 32px; }
+    .reglages button { background: none; border: none; color: var(--muted); text-decoration: underline; }
+    .droite { display: flex; align-items: center; gap: 10px; justify-self: end; }
+    .pill.statut { margin-left: auto; }
+    .pill.apublier { background: #f1f5f9; border-color: #64748b; color: #334155; }
+    .pill.enligne { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
+    .pill.vendu { background: #dcfce7; border-color: #15803d; color: #166534; }
+    .pill.aretirer { background: #fee2e2; border-color: #b91c1c; color: #991b1b; }
+    .header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 952px; }
+    .search-bar { flex: 0 1 420px; }
+    .droite { margin-left: auto; }
+    @media (max-width: 680px) { .search-bar { order: 3; flex-basis: 100%; } }
+    /* Les rangées de photos défilent dans leur carte au lieu d'élargir la page */
+    main { grid-template-columns: minmax(0, 1fr); }
+    .card { min-width: 0; }
+    .scroll-area { overflow-x: hidden; }
+    .statuts label { display: inline-flex; align-items: center; gap: 6px; }
+    .statuts input { margin: 0; vertical-align: baseline; }
+    .statuts select { padding-top: 5px; padding-bottom: 5px; font-size: 0.9rem; font-weight: 500; }
+    .vente { margin-left: 12px; }
+    .sync { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 30px; padding: 5px 11px; font-size: 0.75rem; white-space: nowrap; }
+    .sync::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .sync.ok, .sync.ok:hover { background: #dcfce7; color: #166534; }
+    .sync.attente, .sync.attente:hover { background: #fef3c7; color: #92400e; }
+    .sync.erreur, .sync.erreur:hover { background: #fee2e2; color: #991b1b; }
+    .sync[hidden] { display: none; }
+    dialog { border: 1px solid var(--border); border-radius: 14px; padding: 18px; width: min(360px, 92vw); }
+    dialog input { width: 100%; padding: 9px 12px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 10px; }
+    .statuts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 12px; font-weight: 600; font-size: 0.9rem; }
+    .statuts input { width: 17px; height: 17px; vertical-align: -3px; }
+    .alerte { color: #b91c1c; }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 16px;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="scroll-area">
+      <header>
+        <div class="header-inner">
+          <h1>📋 Annonces</h1>
+          <div class="search-bar">
+            <input id="search" type="search" placeholder="Filtrer par mot-clé, marque, taille, #, n°..." />
+            <select id="filtre" aria-label="Filtrer par statut">
+              <option value="">Toutes</option>
+              <option value="apublier">À publier</option>
+              <option value="enligne">En ligne</option>
+              <option value="aretirer">À retirer</option>
+              <option value="vendues">Vendues</option>
+            </select>
+          </div>
+          <div class="droite"><button id="sync" class="sync attente" title="Cliquer pour actualiser" hidden>Connexion</button><div class="count" id="count">Chargement...</div><button id="reglagesBtn" title="Réglages" aria-label="Réglages">⚙️</button></div>
+        </div>
+      </header>
+
+      <main id="list"></main>
+    </div>
+  </div>
+
+  <dialog id="reglages">
+    <p id="etat"></p>
+    <input id="codeInput" type="password" placeholder="Code d'édition" autocomplete="off" />
+    <button id="activer">Activer l'édition</button>
+    <button id="verrouiller">Verrouiller</button>
+    <button id="fermer">Fermer</button>
+  </dialog>
+
+  <script>
+    const listEl = document.getElementById("list");
+    const countEl = document.getElementById("count");
+    const searchEl = document.getElementById("search");
+    let annonces = [];
+
+    // Colle ici l'URL de ton application web Apps Script (elle finit par /exec)
+    const API_URL = "https://script.google.com/macros/s/AKfycbwZaXaZo5s_Z4XvXXQyZCsAwxld_rjLw-XwSD7TD2jhtLGQMvtbZ0N-GDseihfrKJA/exec";
+    const filtreEl = document.getElementById("filtre");
+    let statuts = null; // null = pas encore chargés
+
+    let token = ""; // vide = lecture seule
+
+    function etatSync(classe, texte) {
+      const p = document.getElementById("sync");
+      p.hidden = false;
+      p.className = "sync " + classe;
+      p.textContent = texte;
+    }
+
+    async function api(payload) {
+      etatSync("attente", payload.action === "set" ? "Envoi…" : "Synchronisation…");
+      try {
+        // Pas d'en-tête Content-Type : évite le blocage CORS avec Apps Script
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+        const data = await res.json();
+        if (data.erreur && !data.expire) throw new Error(data.erreur);
+        etatSync("ok", "À jour");
+        return data;
+      } catch (err) {
+        etatSync("erreur", "Erreur");
+        throw err;
+      }
+    }
+
+    document.getElementById("sync").onclick = async () => {
+      try {
+        statuts = (await api({ action: "get" })).statuts;
+        applyFilters();
+      } catch (err) {
+        alert("Statuts : " + err.message);
+      }
+    };
+
+    async function loadStatuts() {
+      if (!API_URL) return;
+      try {
+        statuts = (await api({ action: "get" })).statuts;
+        applyFilters();
+        const code = localStorage.getItem("code");
+        if (code) await connecter(code);
+      } catch (err) {
+        alert("Statuts : " + err.message);
+      }
+    }
+
+    async function connecter(code) {
+      try {
+        token = (await api({ action: "login", code })).token;
+      } catch (err) {
+        if (err.message === "Code refusé.") localStorage.removeItem("code");
+        throw err;
+      }
+      localStorage.setItem("code", code);
+      applyFilters();
+    }
+
+    async function enregistrer(num, champ, valeur) {
+      const demande = () => api({ action: "set", token, num, champ, valeur });
+      let data = await demande();
+      if (data.expire) { // session de 6 h terminée : on se reconnecte une fois
+        await connecter(localStorage.getItem("code"));
+        data = await demande();
+      }
+      if (data.erreur) throw new Error(data.erreur);
+      statuts = data.statuts;
+    }
+
+    const $ = (id) => document.getElementById(id);
+    function majReglages(message) {
+      $("etat").textContent = message || (token ? "Édition activée." : "Lecture seule.");
+      $("codeInput").hidden = $("activer").hidden = !!token;
+      $("verrouiller").hidden = !token;
+    }
+    $("reglagesBtn").onclick = () => { majReglages(); $("reglages").showModal(); };
+    $("fermer").onclick = () => $("reglages").close();
+    $("activer").onclick = async () => {
+      if (!API_URL) return majReglages("Ajoute d'abord l'URL Apps Script dans la page.");
+      majReglages("Vérification…");
+      try {
+        await connecter($("codeInput").value.trim());
+        $("codeInput").value = "";
+        $("reglages").close();
+      } catch (err) {
+        majReglages(err.message);
+      }
+    };
+    $("verrouiller").onclick = () => {
+      api({ action: "logout", token }).catch(() => {});
+      token = "";
+      localStorage.removeItem("code");
+      majReglages();
+      applyFilters();
+    };
+
+    function statutDe(a) {
+      return (statuts && statuts[a.num]) || { vinted: false, lbc: false, vendu: "" };
+    }
+
+    // Sites où l'annonce reste à supprimer : ceux cochés, sauf celui de la vente
+    function aRetirer(s) {
+      return [["Vinted", s.vinted], ["Le Bon Coin", s.lbc]]
+        .filter(([site, coche]) => coche && site !== s.vendu)
+        .map(([site]) => site);
+    }
+
+    function matchStatut(a) {
+      const f = filtreEl.value;
+      if (!f || !statuts) return true;
+      const s = statutDe(a);
+      const enLigne = s.vinted || s.lbc;
+      if (f === "apublier") return !enLigne && !s.vendu;
+      if (f === "enligne") return enLigne && !s.vendu;
+      if (f === "aretirer") return Boolean(s.vendu) && aRetirer(s).length > 0;
+      return Boolean(s.vendu);
+    }
+
+    function pastilleStatut(a) {
+      if (!statuts) return "";
+      const s = statutDe(a);
+      const ou = [s.vinted && "Vinted", s.lbc && "Le Bon Coin"].filter(Boolean).join(" et ");
+      let classe = ou ? "enligne" : "apublier";
+      let texte = ou ? `En ligne : ${ou}` : "À publier";
+      if (s.vendu) {
+        const reste = aRetirer(s).join(" et ");
+        classe = reste ? "aretirer" : "vendu";
+        texte = s.vendu === "Ailleurs" ? "Vendu ailleurs" : `Vendu sur ${s.vendu}`;
+        if (reste) texte += `, à retirer de ${reste}`;
+      }
+      return `<span class="pill statut ${classe}">${escapeHtml(texte)}</span>`;
+    }
+
+    function statutsHtml(a) {
+      const s = statutDe(a);
+      if (!token) return ""; // lecture seule : la pastille suffit
+      const actuel = `${s.vinted ? 1 : 0}${s.lbc ? 1 : 0}`;
+      const choix = [["00", "Nulle part"], ["10", "Vinted"], ["01", "Le Bon Coin"], ["11", "Vinted et Le Bon Coin"]];
+      return `<div class="statuts">
+        <label>En ligne sur :
+          <select data-enligne ${statuts ? "" : "disabled"}>
+            ${choix.map(([v, t]) => `<option value="${v}" ${actuel === v ? "selected" : ""}>${t}</option>`).join("")}
+          </select></label>
+        <label class="vente">Vendu sur :
+          <select data-champ="vendu" ${statuts ? "" : "disabled"}>
+            ${["", "Vinted", "Le Bon Coin", "Ailleurs"].map((v) => `<option value="${v}" ${s.vendu === v ? "selected" : ""}>${v || "Pas vendu"}</option>`).join("")}
+          </select></label>
+      </div>`;
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch("./annonces.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("annonces.json introuvable");
+        annonces = await res.json();
+        applyFilters();
+        loadStatuts();
+      } catch (err) {
+        countEl.textContent = "0 annonce";
+        listEl.innerHTML = `
+          <div class="empty">
+            <p><strong>Impossible de charger <code>annonces.json</code></strong></p>
+            <p>Lance d'abord <code>python3 nettoyer_vinted-final.py</code> dans ce dossier, puis ouvre cette page via ton serveur local (ex. port 3000).</p>
+          </div>`;
+      }
+    }
+
+    function copyText(text, btn, originalLabel) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.classList.add("copied");
+        btn.textContent = "✅ Copié !";
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.textContent = originalLabel;
+        }, 1400);
+      });
+    }
+
+    function render(items) {
+      countEl.textContent = `${items.length} annonce${items.length > 1 ? "s" : ""}`;
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty">Aucune annonce ne correspond à ta recherche.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      items.forEach((a) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const photosHtml = (a.images || [])
+          .map((src) => `<img src="${src}" alt="Photo ${a.num}" loading="lazy" />`)
+          .join("");
+
+        const brand = String(a.brand || "").trim();
+        const hasBrand = Boolean(brand) && !/^(à venir|non précisée|sans marque)$/i.test(brand);
+        const hashtags = Array.isArray(a.hashtags) ? a.hashtags : [];
+
+        const hashtagsHtml = hashtags.length
+          ? `<div class="hashtags-box">
+               <div class="hashtags-list">
+                 <span class="hashtags-badge">Vinted uniquement</span>
+                 ${hashtags.map((h) => `<span class="hashtag-item">${escapeHtml(h)}</span>`).join("")}
+               </div>
+             </div>`
+          : `<div class="hashtags-box">
+               <div class="hashtags-list">
+                 <span class="hashtags-badge">Vinted uniquement</span>
+                 <span class="hashtags-empty">Aucun hashtag renseigné pour cette annonce</span>
+               </div>
+             </div>`;
+
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="title-wrap">
+              <span class="num">#${escapeHtml(a.num)}</span>
+              <h2>${escapeHtml(a.title)}</h2>
+            </div>
+          </div>
+
+          <div class="meta-pills">
+            <span class="pill price">${escapeHtml(a.price)}</span>
+            ${sizeLabel(a.size) ? `<span class="pill size">${escapeHtml(sizeLabel(a.size))}</span>` : ""}
+            <span class="pill condition">${escapeHtml(a.condition)}</span>
+            ${hasBrand ? `<span class="pill brand">${escapeHtml(brand)}</span>` : ""}
+            ${pastilleStatut(a)}
+          </div>
+
+          ${photosHtml ? `<div class="photos">${photosHtml}</div>` : ""}
+
+          ${statutsHtml(a)}
+
+          <div class="actions">
+            <button data-action="title">Copier le titre</button>
+            ${hasBrand ? `<button data-action="brand">Copier la marque</button>` : ""}
+            <button data-action="price">Copier le prix</button>
+            <button data-action="desc">Copier l'annonce</button>
+            ${hashtags.length ? `<button data-action="hashtags">Copier les hashtags</button>` : ""}
+          </div>
+
+          <pre>${escapeHtml(a.description)}</pre>
+
+          ${hashtagsHtml}
+        `;
+
+        card.querySelector('[data-action="title"]').addEventListener("click", (e) => {
+          const num = String(a.num ?? "").trim().replace(/^#+/, "");
+          const titleWithNum = num ? `${a.title} - #${num}` : a.title;
+          copyText(titleWithNum, e.currentTarget, "Copier le titre");
+        });
+
+        const brandBtn = card.querySelector('[data-action="brand"]');
+        if (brandBtn) {
+          brandBtn.addEventListener("click", (e) => {
+            copyText(brand, e.currentTarget, "Copier la marque");
+          });
+        }
+
+        card.querySelector('[data-action="price"]').addEventListener("click", (e) => {
+          copyText(a.price_numeric, e.currentTarget, "Copier le prix");
+        });
+        card.querySelector('[data-action="desc"]').addEventListener("click", (e) => {
+          copyText(a.description, e.currentTarget, "Copier l'annonce");
+        });
+
+        const htBtn = card.querySelector('[data-action="hashtags"]');
+        if (htBtn) {
+          htBtn.addEventListener("click", (e) => {
+            copyText(hashtags.join(" "), e.currentTarget, "Copier les hashtags");
+          });
+        }
+
+        card.querySelectorAll("[data-champ]").forEach((input) => {
+          input.addEventListener("change", async () => {
+            input.disabled = true;
+            try {
+              await enregistrer(a.num, input.dataset.champ, input.type === "checkbox" ? input.checked : input.value);
+            } catch (err) {
+              alert("Non enregistré : " + err.message);
+            }
+            const y = document.querySelector(".scroll-area").scrollTop;
+            applyFilters();
+            document.querySelector(".scroll-area").scrollTop = y;
+          });
+        });
+
+        const enLigne = card.querySelector("[data-enligne]");
+        if (enLigne) {
+          enLigne.addEventListener("change", async () => {
+            const [vinted, lbc] = [...enLigne.value].map((c) => c === "1");
+            card.querySelectorAll(".statuts select").forEach((i) => (i.disabled = true));
+            try {
+              const s = statutDe(a);
+              if (s.vinted !== vinted) await enregistrer(a.num, "vinted", vinted);
+              if (s.lbc !== lbc) await enregistrer(a.num, "lbc", lbc);
+            } catch (err) {
+              alert("Non enregistré : " + err.message);
+            }
+            const y = document.querySelector(".scroll-area").scrollTop;
+            applyFilters();
+            document.querySelector(".scroll-area").scrollTop = y;
+          });
+        }
+
+                listEl.appendChild(card);
+      });
+    }
+
+    function sizeLabel(size) {
+      const s = String(size || "").trim();
+      if (!s || /^(non précisée|autre)$/i.test(s)) return "";
+      return /^taille/i.test(s) ? s : `Taille ${s}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function applyFilters() {
+      const q = searchEl.value.trim().toLowerCase();
+      if (!q) return render(annonces.filter(matchStatut));
+      const filtered = annonces.filter((a) =>
+        a.num.includes(q) ||
+        a.title.toLowerCase().includes(q) ||
+        (a.brand || "").toLowerCase().includes(q) ||
+        a.size.toLowerCase().includes(q) ||
+        a.condition.toLowerCase().includes(q) ||
+        (a.hashtags || []).some((h) => h.toLowerCase().includes(q)) ||
+        a.description.toLowerCase().includes(q)
+      );
+      render(filtered.filter(matchStatut));
+    }
+
+    searchEl.addEventListener("input", applyFilters);
+    filtreEl.addEventListener("change", applyFilters);
+
+    loadData();
+  </script>
+</body>
+</html>
