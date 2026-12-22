@@ -380,6 +380,29 @@
       }
     };
 
+    // Synchro automatique toutes les 5 minutes, et au retour sur la page si ce délai est dépassé
+    const DELAI_SYNC = 5 * 60 * 1000;
+    let derniereSync = Date.now();
+
+    async function synchroAuto() {
+      // on ne coupe pas une saisie en cours (liste ouverte ou réglages)
+      const occupe = document.activeElement?.tagName === "SELECT" || document.getElementById("reglages").open;
+      if (!API_URL || !pret || document.hidden || occupe) return;
+      derniereSync = Date.now();
+      try {
+        const nouveaux = (await api({ action: "get" })).statuts;
+        if (JSON.stringify(nouveaux) === JSON.stringify(statuts)) return;
+        statuts = nouveaux;
+        applyFilters();
+      } catch (err) {
+        // la pastille affiche « Erreur », sans fenêtre d'alerte
+      }
+    }
+    setInterval(synchroAuto, DELAI_SYNC);
+    document.addEventListener("visibilitychange", () => {
+      if (Date.now() - derniereSync >= DELAI_SYNC) synchroAuto();
+    });
+
     async function loadStatuts() {
       let erreur = null;
       try {
