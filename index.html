@@ -658,7 +658,8 @@
           });
         }
 
-                listEl.appendChild(card);
+        if (!token) card.querySelector(".actions").remove(); // lecture seule : pas de copie
+        listEl.appendChild(card);
       });
     }
 
