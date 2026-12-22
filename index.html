@@ -342,6 +342,7 @@
     let annonces = [];
 
     // Colle ici l'URL de ton application web Apps Script (elle finit par /exec)
+    const CLE_CODE = "annonces_edition"; // identique à "cleCode" dans applis.json
     const API_URL = "https://script.google.com/macros/s/AKfycbwZaXaZo5s_Z4XvXXQyZCsAwxld_rjLw-XwSD7TD2jhtLGQMvtbZ0N-GDseihfrKJA/exec";
     const filtreEl = document.getElementById("filtre");
     let statuts = null; // null = pas encore chargés
@@ -408,7 +409,7 @@
       try {
         if (API_URL) {
           statuts = (await api({ action: "get" })).statuts;
-          const code = localStorage.getItem("code");
+          const code = localStorage.getItem(CLE_CODE);
           if (code) await connecter(code);
         }
       } catch (err) {
@@ -423,10 +424,10 @@
       try {
         token = (await api({ action: "login", code })).token;
       } catch (err) {
-        if (err.message === "Code refusé.") localStorage.removeItem("code");
+        if (err.message === "Code refusé.") localStorage.removeItem(CLE_CODE);
         throw err;
       }
-      localStorage.setItem("code", code);
+      localStorage.setItem(CLE_CODE, code);
       applyFilters();
     }
 
@@ -434,7 +435,7 @@
       const demande = () => api({ action: "set", token, num, champ, valeur });
       let data = await demande();
       if (data.expire) { // session de 6 h terminée : on se reconnecte une fois
-        await connecter(localStorage.getItem("code"));
+        await connecter(localStorage.getItem(CLE_CODE));
         data = await demande();
       }
       if (data.erreur) throw new Error(data.erreur);
@@ -463,7 +464,7 @@
     $("verrouiller").onclick = () => {
       api({ action: "logout", token }).catch(() => {});
       token = "";
-      localStorage.removeItem("code");
+      localStorage.removeItem(CLE_CODE);
       majReglages();
       applyFilters();
     };
