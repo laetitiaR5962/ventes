@@ -73,7 +73,8 @@
     .search-bar {
       display: flex;
       gap: 8px;
-      flex: 1 1 560px;
+      order: 3;
+      flex-basis: 100%;
       flex-wrap: wrap;
       min-width: 0;
     }
@@ -287,7 +288,15 @@
     .sites { display: flex; flex-wrap: wrap; gap: 8px; }
     .sites button { min-height: 36px; padding: 6px 14px; border-radius: 999px; border-color: var(--border); background: var(--card); color: var(--text); font-size: 0.84rem; }
     .sites button[aria-pressed="true"] { background: var(--button); border-color: var(--button); color: var(--font-button); }
-    @media (max-width: 880px) { .search-bar { order: 3; flex-basis: 100%; } }
+    
+    .droite:has(.sync.attente) .count { display: none; }
+    @media (max-width: 680px) {
+      .pill.statut { margin-left: 0; }
+      .statuts { flex-direction: column; align-items: stretch; gap: 8px; }
+      .statuts label { display: grid; grid-template-columns: 7.5em 1fr; }
+      .statuts .vente { margin-left: 0; }
+      .statuts select { min-width: 0; width: 100%; }
+    }
   </style>
 </head>
 <body>
