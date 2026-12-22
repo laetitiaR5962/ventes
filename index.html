@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/laetitiaR5962/config-perso/main/icons/vente.png" />
   <title>Annonces</title>
   <style>
     :root {
@@ -11,10 +12,12 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #cbd5e1;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
+      --accent: #ffffff;
+      --accent-soft: #42546f;
       --success: #15803d;
       --success-soft: #dcfce7;
+      --button: #42546f;
+      --font-button: #ffffff;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -46,46 +49,37 @@
       top: 0;
       width: 100%;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.98);
+      background: var(--bg);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid #e2e8f0;
       padding: 12px 14px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
     .header-inner {
-      max-width: 980px;
-      width: 100%;
+      max-width: 952px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr minmax(180px, 420px) 1fr;
-      gap: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-    }
-    @media (max-width: 680px) {
-      .header-inner {
-        grid-template-columns: 1fr auto;
-      }
-      .search-bar {
-        grid-column: 1 / -1;
-        max-width: none;
-      }
+      gap: 12px;
     }
     h1 {
       margin: 0;
       font-size: 1.1rem;
       font-weight: 700;
       white-space: nowrap;
-      justify-self: start;
     }
     .search-bar {
       display: flex;
       gap: 8px;
-      width: 100%;
-      max-width: 420px;
-      justify-self: center;
+      flex: 1 1 560px;
+      flex-wrap: wrap;
+      min-width: 0;
     }
     input[type="search"] {
-      width: 100%;
+      flex: 1 1 160px;
+      min-width: 0;
       padding: 8px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -98,8 +92,6 @@
       color: var(--muted);
       font-weight: 600;
       white-space: nowrap;
-      text-align: right;
-      justify-self: end;
     }
     main {
       max-width: 980px;
@@ -136,6 +128,8 @@
       font-size: 0.82rem;
       padding: 3px 9px;
       border-radius: 999px;
+      min-width: 60px;
+      text-align: center;
     }
     .card h2 {
       margin: 0;
@@ -150,7 +144,7 @@
     .pill {
       font-size: 0.92rem;
       padding: 4px 11px;
-      border-radius: 8px;
+      border-radius: 20px;
       font-weight: 600;
       border: 1.5px solid #64748b;
       background: #fff;
@@ -179,19 +173,19 @@
       margin-bottom: 12px;
     }
     button {
-      border: 1px solid var(--border);
-      background: #e9edf2;
-      color: var(--text);
+      border: 1px solid var(--button);
+      background: var(--button);
+      color: var(--font-button);
       padding: 8px 12px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
     }
-    button:hover {
-      background: #dde3ea;
-      border-color: #94a3b8;
+    button#reglagesBtn {
+      border: 1px solid var(--border);
+      background: #e9edf2;
     }
     button.copied {
       background: var(--success-soft);
@@ -234,9 +228,9 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #475569;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
+      color: var(--font-button);
+      background: var(--button);
+      border: 1px solid var(--button);
       padding: 2px 8px;
       border-radius: 999px;
     }
@@ -260,37 +254,28 @@
       padding: 8px 38px 8px 12px; font-size: 0.95rem;
       background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;
     }
-    .reglages { text-align: center; margin-bottom: 32px; }
-    .reglages button { background: none; border: none; color: var(--muted); text-decoration: underline; }
-    .droite { display: flex; align-items: center; gap: 10px; justify-self: end; }
+    .droite { display: flex; align-items: center; gap: 10px; margin-left: auto; }
     .pill.statut { margin-left: auto; }
     .pill.apublier { background: #f1f5f9; border-color: #64748b; color: #334155; }
     .pill.enligne { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
     .pill.vendu { background: #dcfce7; border-color: #15803d; color: #166534; }
     .pill.aretirer { background: #fee2e2; border-color: #b91c1c; color: #991b1b; }
-    .header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 952px; }
-    .search-bar { flex: 0 1 420px; }
-    .droite { margin-left: auto; }
-    @media (max-width: 680px) { .search-bar { order: 3; flex-basis: 100%; } }
     /* Les rangées de photos défilent dans leur carte au lieu d'élargir la page */
     main { grid-template-columns: minmax(0, 1fr); }
     .card { min-width: 0; }
     .scroll-area { overflow-x: hidden; }
-    .statuts label { display: inline-flex; align-items: center; gap: 6px; }
-    .statuts input { margin: 0; vertical-align: baseline; }
-    .statuts select { padding-top: 5px; padding-bottom: 5px; font-size: 0.9rem; font-weight: 500; }
-    .vente { margin-left: 12px; }
     .sync { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 30px; padding: 5px 11px; font-size: 0.75rem; white-space: nowrap; }
     .sync::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-    .sync.ok, .sync.ok:hover { background: #dcfce7; color: #166534; }
-    .sync.attente, .sync.attente:hover { background: #fef3c7; color: #92400e; }
-    .sync.erreur, .sync.erreur:hover { background: #fee2e2; color: #991b1b; }
+    .sync.ok { background: #dcfce7; color: #166534; }
+    .sync.attente { background: #fef3c7; color: #92400e; }
+    .sync.erreur { background: #fee2e2; color: #991b1b; }
     .sync[hidden] { display: none; }
     dialog { border: 1px solid var(--border); border-radius: 14px; padding: 18px; width: min(360px, 92vw); }
     dialog input { width: 100%; padding: 9px 12px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 10px; }
     .statuts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 12px; font-weight: 600; font-size: 0.9rem; }
-    .statuts input { width: 17px; height: 17px; vertical-align: -3px; }
-    .alerte { color: #b91c1c; }
+    .statuts label { display: inline-flex; align-items: center; gap: 6px; }
+    .statuts select { padding-top: 5px; padding-bottom: 5px; font-size: 0.9rem; font-weight: 500; }
+    .vente { margin-left: 12px; }
     .empty {
       text-align: center;
       color: var(--muted);
@@ -299,6 +284,10 @@
       border-radius: 14px;
       border: 1px dashed var(--border);
     }
+    .sites { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sites button { min-height: 36px; padding: 6px 14px; border-radius: 999px; border-color: var(--border); background: var(--card); color: var(--text); font-size: 0.84rem; }
+    .sites button[aria-pressed="true"] { background: var(--button); border-color: var(--button); color: var(--font-button); }
+    @media (max-width: 880px) { .search-bar { order: 3; flex-basis: 100%; } }
   </style>
 </head>
 <body>
@@ -316,8 +305,12 @@
               <option value="aretirer">À retirer</option>
               <option value="vendues">Vendues</option>
             </select>
+            <div class="sites" role="group" aria-label="Filtrer par site">
+              <button type="button" data-site="vinted" aria-pressed="false">Vinted</button>
+              <button type="button" data-site="lbc" aria-pressed="false">Le Bon Coin</button>
+            </div>
           </div>
-          <div class="droite"><button id="sync" class="sync attente" title="Cliquer pour actualiser" hidden>Connexion</button><div class="count" id="count">Chargement...</div><button id="reglagesBtn" title="Réglages" aria-label="Réglages">⚙️</button></div>
+          <div class="droite"><button id="sync" class="sync attente" title="Cliquer pour actualiser">Synchronisation…</button><div class="count" id="count"></div><button id="reglagesBtn" title="Réglages" aria-label="Réglages">⚙️</button></div>
         </div>
       </header>
 
@@ -345,6 +338,7 @@
     let statuts = null; // null = pas encore chargés
 
     let token = ""; // vide = lecture seule
+    let pret = false; // rien n'est affiché tant que tout n'est pas chargé
 
     function etatSync(classe, texte) {
       const p = document.getElementById("sync");
@@ -378,15 +372,19 @@
     };
 
     async function loadStatuts() {
-      if (!API_URL) return;
+      let erreur = null;
       try {
-        statuts = (await api({ action: "get" })).statuts;
-        applyFilters();
-        const code = localStorage.getItem("code");
-        if (code) await connecter(code);
+        if (API_URL) {
+          statuts = (await api({ action: "get" })).statuts;
+          const code = localStorage.getItem("code");
+          if (code) await connecter(code);
+        }
       } catch (err) {
-        alert("Statuts : " + err.message);
+        erreur = err;
       }
+      pret = true; // même en cas d'erreur, on affiche les annonces
+      applyFilters();
+      if (erreur) alert("Statuts : " + erreur.message);
     }
 
     async function connecter(code) {
@@ -449,6 +447,20 @@
         .map(([site]) => site);
     }
 
+    const sitesEl = [...document.querySelectorAll("[data-site]")];
+    sitesEl.forEach((b) => (b.onclick = () => {
+      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+      applyFilters();
+    }));
+
+    // Chaque pastille cochée exige ce site (au moins) ; aucune : pas de filtre
+    function matchSites(a) {
+      const choisis = sitesEl.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.site);
+      if (!choisis.length || !statuts) return true;
+      const s = statutDe(a);
+      return choisis.every((site) => s[site]);
+    }
+
     function matchStatut(a) {
       const f = filtreEl.value;
       if (!f || !statuts) return true;
@@ -497,9 +509,9 @@
         const res = await fetch("./annonces.json", { cache: "no-store" });
         if (!res.ok) throw new Error("annonces.json introuvable");
         annonces = await res.json();
-        applyFilters();
-        loadStatuts();
+        await loadStatuts();
       } catch (err) {
+        $("sync").hidden = true;
         countEl.textContent = "0 annonce";
         listEl.innerHTML = `
           <div class="empty">
@@ -665,8 +677,9 @@
     }
 
     function applyFilters() {
+      if (!pret) return;
       const q = searchEl.value.trim().toLowerCase();
-      if (!q) return render(annonces.filter(matchStatut));
+      if (!q) return render(annonces.filter(matchStatut).filter(matchSites));
       const filtered = annonces.filter((a) =>
         a.num.includes(q) ||
         a.title.toLowerCase().includes(q) ||
@@ -676,7 +689,7 @@
         (a.hashtags || []).some((h) => h.toLowerCase().includes(q)) ||
         a.description.toLowerCase().includes(q)
       );
-      render(filtered.filter(matchStatut));
+      render(filtered.filter(matchStatut).filter(matchSites));
     }
 
     searchEl.addEventListener("input", applyFilters);
