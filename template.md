@@ -1,6 +1,6 @@
 ## NUM. Titre court de l'article Marque Taille
 
-<img src="photos_par_annonce/NUM/01.jpg" alt="01.jpg" height="100"> <img src="photos_par_annonce/NUM/02.jpg" alt="02.jpg" height="100">
+<img src="photos_par_annonce/NUM/01.jpeg" alt="01.jpeg" height="100"> <img src="photos_par_annonce/NUM/02.jpeg" alt="02.jpeg" height="100">
 
 **Marque :** Marque  
 **Prix de vente :** 0 €  

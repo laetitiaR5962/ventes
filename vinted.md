@@ -5823,3 +5823,79 @@ PRIX & LOGISTIQUE :
 - 🚭 Maison non-fumeur 🌿
 - 📦 Envoi rapide et très soigné 🚀
 ```
+
+## 188. Jeu de société Harry Potter Épreuves de sorciers Topi Games 7+
+
+<img src="photos_par_annonce/188/01.jpeg" alt="01.jpeg" height="100"> <img src="photos_par_annonce/188/02.jpeg" alt="02.jpeg" height="100">
+
+**Marque :** Topi Games / Wizarding World  
+**Prix de vente :** 10 €  
+**Âge :** 7 ans et +  
+**Condition :** Ouvert mais jamais utilisé  
+**Hashtags :** #jeu_laetitiar, #harrypotter_laetitiar, #topigames_laetitiar, #enfant_laetitiar
+
+**Titre**
+
+```text
+Jeu de société Harry Potter Épreuves de sorciers Topi Games dès 7 ans
+```
+
+**Annonce**
+
+```text
+Plongez dans l'univers magique de Poudlard avec ce jeu de société Harry Potter "Épreuves de sorciers" signé Topi Games !
+
+👉 Pour 2 à 8 joueurs, idéal pour des parties conviviales en famille ou entre amis (durée : 20 à 45 minutes)
+👉 Défiez les autres sorciers à travers différentes épreuves (sortilèges, métamorphose, potions...) pour faire gagner votre maison
+👉 Contenu : plateau de jeu, cartes épreuves/sorts/objets, pions aux couleurs des 4 maisons de Poudlard et jetons
+
+✅ OUVERT MAIS JAMAIS UTILISÉ
+
+🏷️ Marque : Topi Games (Licence officielle Wizarding World)
+👶 Âge : Dès 7 ans
+🎨 Thème : Harry Potter, Magie, Poudlard
+👕 Style : Jeu de société, Jeu de plateau, Famille
+
+PRIX & LOGISTIQUE :
+- 📍 Retrait possible sur Courrières ou Lille 🤝
+- 🚭 Maison non-fumeur 🌿
+- 📦 Envoi rapide et très soigné 🚀
+```
+
+## 189. Coffret Multijeux Harry Potter Wizarding World 5+
+
+<img src="photos_par_annonce/189/01.jpeg" alt="01.jpeg" height="100"> <img src="photos_par_annonce/189/02.jpeg" alt="02.jpeg" height="100"> <img src="photos_par_annonce/189/03.jpeg" alt="03.jpeg" height="100">
+
+**Marque :** Wizarding World / Harry Potter  
+**Prix de vente :** 6 €  
+**Âge :** 5 ans et +  
+**Condition :** Ouvert mais jamais utilisé  
+**Hashtags :** #jeu_laetitiar, #harrypotter_laetitiar, #multijeux_laetitiar, #enfant_laetitiar
+
+**Titre**
+
+```text
+Coffret multijeux Harry Potter Wizarding World dès 5 ans
+```
+
+**Annonce**
+
+```text
+Redécouvrez les plus grands classiques des jeux de société revisités aux couleurs de Poudlard avec ce coffret multijeux Harry Potter !
+
+👉 Pour 2 joueurs et plus, idéal pour varier les parties en famille ou entre amis dès 5 ans
+👉 Contient plusieurs plateaux et jeux incontournables : jeu de petits chevaux (Ludo) avec les personnages de la saga, jeu de dames/échecs, jeu du moulin, cartes à jouer et dé personnalisé
+👉 Parfait pour les petits comme pour les grands fans de l'univers du célèbre sorcier
+
+✅ OUVERT MAIS JAMAIS UTILISÉ
+
+🏷️ Marque : Licence officielle Wizarding World (Harry Potter)
+👶 Âge : Dès 5 ans
+🎨 Thème : Harry Potter, Poudlard, Magie
+👕 Style : Coffret multijeux, Jeux de société classiques, Famille
+
+PRIX & LOGISTIQUE :
+- 📍 Retrait possible sur Courrières ou Lille 🤝
+- 🚭 Maison non-fumeur 🌿
+- 📦 Envoi rapide et très soigné 🚀
+```
